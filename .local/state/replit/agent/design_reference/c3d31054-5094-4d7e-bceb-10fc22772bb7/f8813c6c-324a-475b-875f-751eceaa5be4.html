@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RizeOS Network - Professional Job & Networking Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'linkedin': '#0A66C2',
+                        'success': '#14A800',
+                        'dark': '#1B1F23',
+                        'medium-gray': '#666666',
+                        'light-gray': '#F3F2EF'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-inter bg-light-gray min-h-screen">
+    <!-- Navigation Header -->
+    <!-- @COMPONENT: Navigation [authenticated, user data, wallet status] -->
+    <nav class="bg-white shadow-sm border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-linkedin rounded text-white flex items-center justify-center font-bold">R</div>
+                        <span class="ml-2 text-xl font-semibold text-dark">RizeOS Network</span>
+                    </div>
+                    <div class="hidden md:flex space-x-6">
+                        <a href="#" class="text-medium-gray hover:text-linkedin transition-colors">
+                            <i class="fas fa-home mr-1"></i> Home
+                        </a>
+                        <a href="#" class="text-medium-gray hover:text-linkedin transition-colors">
+                            <i class="fas fa-briefcase mr-1"></i> Jobs
+                        </a>
+                        <a href="#" class="text-medium-gray hover:text-linkedin transition-colors">
+                            <i class="fas fa-users mr-1"></i> Network
+                        </a>
+                        <a href="#" class="text-medium-gray hover:text-linkedin transition-colors">
+                            <i class="fas fa-robot mr-1"></i> AI Tools
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Wallet Connection Status -->
+                    <div class="hidden sm:flex items-center space-x-2 px-3 py-1 bg-green-50 rounded-full border border-green-200">
+                        <div class="w-2 h-2 bg-success rounded-full"></div>
+                        <span class="text-sm text-success font-medium" data-bind="wallet.address">0x1234...5678</span>
+                        <i class="fab fa-ethereum text-success text-xs"></i>
+                    </div>
+                    
+                    <!-- Profile Menu -->
+                    <div class="relative">
+                        <button class="flex items-center space-x-2 p-1 rounded-full hover:bg-gray-100 transition-colors">
+                            <!-- A professional headshot of a business person in business attire -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Profile" class="w-8 h-8 rounded-full object-cover">
+                            <span class="hidden sm:block text-sm font-medium text-dark" data-bind="user.name">Alex Johnson</span>
+                            <i class="fas fa-chevron-down text-xs text-medium-gray"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            
+            <!-- Left Sidebar - Profile & Quick Actions -->
+            <!-- @COMPONENT: ProfileSidebar [user profile data, wallet info] -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Profile Card -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="text-center">
+                        <!-- A professional headshot of a business person in business attire -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" alt="Profile" class="w-20 h-20 rounded-full mx-auto object-cover mb-4">
+                        <h3 class="font-semibold text-dark" data-bind="user.name">Alex Johnson</h3>
+                        <p class="text-sm text-medium-gray mb-4" data-bind="user.title">Full Stack Developer & Blockchain Enthusiast</p>
+                        <div class="flex items-center justify-center space-x-2 text-sm text-medium-gray mb-4">
+                            <i class="fas fa-wallet"></i>
+                            <span data-bind="wallet.balance">2.45 ETH</span>
+                        </div>
+                        <button class="w-full bg-linkedin text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors" data-event="click:viewProfile">
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Skills Card -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-semibold text-dark">AI-Extracted Skills</h4>
+                        <button class="text-linkedin hover:text-blue-700" data-event="click:refreshSkills">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-2">
+                        <!-- @MAP: skills.map(skill => ( -->
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-success rounded-full"></div>
+                            <span class="text-sm text-dark">React.js</span>
+                            <span class="text-xs text-medium-gray ml-auto">95%</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-success rounded-full"></div>
+                            <span class="text-sm text-dark">Node.js</span>
+                            <span class="text-xs text-medium-gray ml-auto">89%</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-success rounded-full"></div>
+                            <span class="text-sm text-dark">Solidity</span>
+                            <span class="text-xs text-medium-gray ml-auto">78%</span>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                    <button class="w-full mt-4 text-linkedin hover:text-blue-700 text-sm font-medium" data-event="click:updateSkills">
+                        Update Skills with AI
+                    </button>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <h4 class="font-semibold text-dark mb-4">Quick Actions</h4>
+                    <div class="space-y-3">
+                        <button class="w-full flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors text-left" data-event="click:postJob">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-plus text-linkedin"></i>
+                            </div>
+                            <span class="text-sm font-medium text-dark">Post a Job</span>
+                        </button>
+                        <button class="w-full flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors text-left" data-event="click:findJobs">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-search text-success"></i>
+                            </div>
+                            <span class="text-sm font-medium text-dark">Find Jobs</span>
+                        </button>
+                        <button class="w-full flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors text-left" data-event="click:connectWallet">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-wallet text-purple-600"></i>
+                            </div>
+                            <span class="text-sm font-medium text-dark">Connect Wallet</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: ProfileSidebar -->
+
+            <!-- Main Feed Area -->
+            <!-- @COMPONENT: MainFeed [posts, job listings, filters] -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Post Creation Box -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center space-x-4">
+                        <!-- A professional headshot of a business person in business attire -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Profile" class="w-12 h-12 rounded-full object-cover">
+                        <button class="flex-1 text-left p-4 rounded-full border border-gray-300 hover:border-linkedin transition-colors text-medium-gray" data-event="click:createPost">
+                            Share your professional updates...
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between mt-4 pt-4 border-t">
+                        <div class="flex space-x-6">
+                            <button class="flex items-center space-x-2 text-medium-gray hover:text-linkedin transition-colors" data-event="click:addPhoto">
+                                <i class="fas fa-image"></i>
+                                <span class="text-sm">Photo</span>
+                            </button>
+                            <button class="flex items-center space-x-2 text-medium-gray hover:text-linkedin transition-colors" data-event="click:postJob">
+                                <i class="fas fa-briefcase"></i>
+                                <span class="text-sm">Job</span>
+                            </button>
+                            <button class="flex items-center space-x-2 text-medium-gray hover:text-linkedin transition-colors" data-event="click:addSkills">
+                                <i class="fas fa-robot"></i>
+                                <span class="text-sm">AI Skills</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="bg-white rounded-lg shadow-sm border p-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <h3 class="font-semibold text-dark">Feed</h3>
+                            <div class="flex space-x-2">
+                                <button class="px-3 py-1 bg-linkedin text-white rounded-full text-sm" data-filter="all">All</button>
+                                <button class="px-3 py-1 text-medium-gray hover:bg-gray-100 rounded-full text-sm transition-colors" data-filter="jobs">Jobs</button>
+                                <button class="px-3 py-1 text-medium-gray hover:bg-gray-100 rounded-full text-sm transition-colors" data-filter="posts">Posts</button>
+                                <button class="px-3 py-1 text-medium-gray hover:bg-gray-100 rounded-full text-sm transition-colors" data-filter="ai-matches">AI Matches</button>
+                            </div>
+                        </div>
+                        <button class="text-medium-gray hover:text-linkedin" data-event="click:filterSettings">
+                            <i class="fas fa-sliders-h"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job Listing Card -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-start space-x-4">
+                            <!-- A modern tech company office building with glass facade -->
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60" alt="Company" class="w-12 h-12 rounded object-cover">
+                            <div>
+                                <h3 class="font-semibold text-dark hover:text-linkedin cursor-pointer" data-bind="job.title">Senior Full-Stack Developer (Web3)</h3>
+                                <p class="text-sm text-medium-gray" data-bind="job.company">TechCorp Inc.</p>
+                                <p class="text-sm text-medium-gray" data-bind="job.location">Remote • Posted 2 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-3 py-1 bg-green-100 text-success text-sm rounded-full font-medium">$80-120k</span>
+                            <button class="text-medium-gray hover:text-linkedin" data-event="click:saveJob">
+                                <i class="fas fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-dark text-sm leading-relaxed" data-bind="job.description">
+                            Looking for an experienced developer to join our blockchain team. You'll work on cutting-edge DeFi protocols and build scalable web applications...
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <!-- @MAP: job.skills.map(skill => ( -->
+                        <span class="px-3 py-1 bg-blue-50 text-linkedin text-sm rounded-full">React</span>
+                        <span class="px-3 py-1 bg-blue-50 text-linkedin text-sm rounded-full">Node.js</span>
+                        <span class="px-3 py-1 bg-blue-50 text-linkedin text-sm rounded-full">Solidity</span>
+                        <span class="px-3 py-1 bg-blue-50 text-linkedin text-sm rounded-full">Web3</span>
+                        <!-- @END_MAP )) -->
+                    </div>
+
+                    <!-- AI Match Score -->
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-robot text-success"></i>
+                                <span class="text-sm font-medium text-success">AI Match Score: 92%</span>
+                            </div>
+                            <button class="text-xs text-success hover:underline" data-event="click:viewMatchDetails">
+                                View Details
+                            </button>
+                        </div>
+                        <p class="text-xs text-green-700 mt-1">Your skills perfectly align with this role. Strong match in React, Node.js, and blockchain experience.</p>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <button class="flex items-center space-x-2 text-medium-gray hover:text-linkedin transition-colors" data-event="click:likeJob">
+                                <i class="far fa-heart"></i>
+                                <span class="text-sm">24</span>
+                            </button>
+                            <button class="flex items-center space-x-2 text-medium-gray hover:text-linkedin transition-colors" data-event="click:commentJob">
+                                <i class="far fa-comment"></i>
+                                <span class="text-sm">8</span>
+                            </button>
+                            <button class="flex items-center space-x-2 text-medium-gray hover:text-linkedin transition-colors" data-event="click:shareJob">
+                                <i class="fas fa-share"></i>
+                                <span class="text-sm">Share</span>
+                            </button>
+                        </div>
+                        <button class="bg-linkedin text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors" data-event="click:applyJob">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payment Required Job Post -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-4">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i class="fas fa-exclamation-triangle text-orange-600"></i>
+                            <span class="font-medium text-orange-800">Payment Required</span>
+                        </div>
+                        <p class="text-sm text-orange-700">To post this job, you need to pay the platform fee of 0.001 ETH (~$2.50)</p>
+                        <div class="flex items-center justify-between mt-3">
+                            <div class="flex items-center space-x-2">
+                                <i class="fab fa-ethereum text-blue-600"></i>
+                                <span class="text-sm font-medium">0.001 ETH</span>
+                                <span class="text-xs text-medium-gray">Platform Fee</span>
+                            </div>
+                            <button class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors text-sm" data-event="click:payPlatformFee">
+                                Pay & Post Job
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="opacity-50">
+                        <h3 class="font-semibold text-dark mb-2">React Native Mobile Developer</h3>
+                        <p class="text-sm text-medium-gray mb-4">Build our next-generation mobile app with cutting-edge features...</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-50 text-linkedin text-sm rounded-full">React Native</span>
+                            <span class="px-3 py-1 bg-blue-50 text-linkedin text-sm rounded-full">TypeScript</span>
+                            <span class="px-3 py-1 bg-blue-50 text-linkedin text-sm rounded-full">Mobile</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Post -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-start space-x-4 mb-4">
+                        <!-- A professional headshot of a female entrepreneur in business attire -->
+                        <img src="https://pixabay.com/get/gc17616ccc7efef9d6397ef04f88ceff88d9ba5ebfc48cc0fab87fc2c07d1db20201548a3c2f6a64a49fa1459115d61d86a35e2bf5d48f3ef8acaf412c7571d64_1280.jpg" alt="User" class="w-10 h-10 rounded-full object-cover">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2">
+                                <h4 class="font-semibold text-dark" data-bind="post.author">Sarah Chen</h4>
+                                <span class="text-sm text-medium-gray">• 1st</span>
+                            </div>
+                            <p class="text-sm text-medium-gray">Blockchain Engineer at MetaLabs</p>
+                            <p class="text-sm text-medium-gray">4h • <i class="fas fa-globe-americas"></i></p>
+                        </div>
+                        <button class="text-medium-gray hover:text-linkedin">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </button>
+                    </div>
+
+                    <div class="mb-4">
+                        <p class="text-dark leading-relaxed">
+                            Just completed an amazing project integrating AI with blockchain technology! 🚀 The potential for combining these technologies is incredible. 
+                            Looking forward to sharing more insights at the upcoming Web3 conference.
+                        </p>
+                    </div>
+
+                    <!-- A modern tech workspace with computers and blockchain visualizations on screens -->
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=300" alt="Tech workspace" class="w-full h-48 object-cover rounded-lg mb-4">
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <button class="flex items-center space-x-2 text-medium-gray hover:text-linkedin transition-colors" data-event="click:likePost">
+                                <i class="far fa-thumbs-up"></i>
+                                <span class="text-sm">156</span>
+                            </button>
+                            <button class="flex items-center space-x-2 text-medium-gray hover:text-linkedin transition-colors" data-event="click:commentPost">
+                                <i class="far fa-comment"></i>
+                                <span class="text-sm">23</span>
+                            </button>
+                            <button class="flex items-center space-x-2 text-medium-gray hover:text-linkedin transition-colors" data-event="click:sharePost">
+                                <i class="fas fa-share"></i>
+                                <span class="text-sm">12</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: MainFeed -->
+
+            <!-- Right Sidebar - Job Recommendations & Wallet -->
+            <!-- @COMPONENT: RightSidebar [job recommendations, wallet status, transactions] -->
+            <div class="lg:col-span-1 space-y-6">
+                
+                <!-- Wallet Status Card -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-semibold text-dark">Wallet Status</h4>
+                        <button class="text-linkedin hover:text-blue-700" data-event="click:refreshWallet">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                            <div class="flex items-center space-x-2">
+                                <i class="fab fa-ethereum text-blue-600"></i>
+                                <span class="text-sm font-medium">Ethereum</span>
+                            </div>
+                            <span class="text-sm font-semibold text-dark" data-bind="wallet.eth">2.45 ETH</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-coins text-purple-600"></i>
+                                <span class="text-sm font-medium">Polygon</span>
+                            </div>
+                            <span class="text-sm font-semibold text-dark" data-bind="wallet.matic">125.8 MATIC</span>
+                        </div>
+
+                        <button class="w-full bg-linkedin text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors" data-event="click:addFunds">
+                            Add Funds
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <h4 class="font-semibold text-dark mb-4">Recent Transactions</h4>
+                    <div class="space-y-3">
+                        <!-- @MAP: transactions.map(tx => ( -->
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="text-sm font-medium text-dark">Job Post Fee</p>
+                                <p class="text-xs text-medium-gray">2 hours ago</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-semibold text-red-600">-0.001 ETH</p>
+                                <p class="text-xs text-success">Confirmed</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="text-sm font-medium text-dark">Payment Received</p>
+                                <p class="text-xs text-medium-gray">1 day ago</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-semibold text-success">+0.5 ETH</p>
+                                <p class="text-xs text-success">Confirmed</p>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                    <button class="w-full mt-4 text-linkedin hover:text-blue-700 text-sm font-medium" data-event="click:viewAllTransactions">
+                        View All Transactions
+                    </button>
+                </div>
+
+                <!-- AI Job Recommendations -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-semibold text-dark">AI Recommendations</h4>
+                        <i class="fas fa-robot text-linkedin"></i>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- @MAP: aiRecommendations.map(job => ( -->
+                        <div class="border border-gray-200 rounded-lg p-3 hover:border-linkedin transition-colors cursor-pointer" data-event="click:viewRecommendedJob">
+                            <div class="flex items-start space-x-3">
+                                <!-- A tech startup office with modern design and computers -->
+                                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=40&h=40" alt="Company" class="w-8 h-8 rounded object-cover">
+                                <div class="flex-1">
+                                    <h5 class="text-sm font-semibold text-dark">Smart Contract Developer</h5>
+                                    <p class="text-xs text-medium-gray">BlockTech Solutions</p>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-xs text-success bg-green-100 px-2 py-1 rounded">89% match</span>
+                                        <span class="text-xs text-medium-gray">$90k-130k</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg p-3 hover:border-linkedin transition-colors cursor-pointer" data-event="click:viewRecommendedJob">
+                            <div class="flex items-start space-x-3">
+                                <!-- A modern fintech office with trading screens -->
+                                <img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=40&h=40" alt="Company" class="w-8 h-8 rounded object-cover">
+                                <div class="flex-1">
+                                    <h5 class="text-sm font-semibold text-dark">DeFi Protocol Engineer</h5>
+                                    <p class="text-xs text-medium-gray">CryptoFinance Labs</p>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-xs text-success bg-green-100 px-2 py-1 rounded">76% match</span>
+                                        <span class="text-xs text-medium-gray">$110k-150k</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                    
+                    <button class="w-full mt-4 text-linkedin hover:text-blue-700 text-sm font-medium" data-event="click:viewAllRecommendations">
+                        View All Recommendations
+                    </button>
+                </div>
+
+                <!-- Network Suggestions -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <h4 class="font-semibold text-dark mb-4">Expand Your Network</h4>
+                    <div class="space-y-3">
+                        <!-- @MAP: networkSuggestions.map(user => ( -->
+                        <div class="flex items-center space-x-3">
+                            <!-- A professional headshot of a male tech executive -->
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=40&h=40" alt="User" class="w-8 h-8 rounded-full object-cover">
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-dark">Mike Rodriguez</p>
+                                <p class="text-xs text-medium-gray">Blockchain Architect</p>
+                            </div>
+                            <button class="text-xs bg-linkedin text-white px-3 py-1 rounded-full hover:bg-blue-700 transition-colors" data-event="click:connect">
+                                Connect
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <!-- A professional headshot of a female software engineer -->
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=40&h=40" alt="User" class="w-8 h-8 rounded-full object-cover">
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-dark">Emma Thompson</p>
+                                <p class="text-xs text-medium-gray">Full Stack Engineer</p>
+                            </div>
+                            <button class="text-xs bg-linkedin text-white px-3 py-1 rounded-full hover:bg-blue-700 transition-colors" data-event="click:connect">
+                                Connect
+                            </button>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                    <button class="w-full mt-4 text-linkedin hover:text-blue-700 text-sm font-medium" data-event="click:viewAllSuggestions">
+                        View More Suggestions
+                    </button>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: RightSidebar -->
+        </div>
+    </div>
+
+    <!-- Job Posting Modal -->
+    <!-- @COMPONENT: JobPostingModal [modal state, form data, payment flow] -->
+    <div id="jobPostingModal" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-black bg-opacity-50 transition-opacity"></div>
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4">
+                <div class="relative transform overflow-hidden rounded-lg bg-white shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-2xl">
+                    <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold text-dark">Post a New Job</h3>
+                            <button class="text-medium-gray hover:text-dark" data-event="click:closeModal">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <form class="space-y-6" data-implementation="Should validate form before submission">
+                            <div>
+                                <label class="block text-sm font-medium text-dark mb-2">Job Title</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-linkedin focus:border-transparent" placeholder="e.g. Senior React Developer" data-mock="true" data-bind="jobForm.title">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-dark mb-2">Company</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-linkedin focus:border-transparent" placeholder="Your company name" data-mock="true" data-bind="jobForm.company">
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-dark mb-2">Location</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-linkedin focus:border-transparent" placeholder="Remote / City, Country" data-mock="true" data-bind="jobForm.location">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-dark mb-2">Budget Range</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-linkedin focus:border-transparent" placeholder="$50k - $80k" data-mock="true" data-bind="jobForm.budget">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-dark mb-2">Job Description</label>
+                                <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-linkedin focus:border-transparent" placeholder="Describe the role, responsibilities, and requirements..." data-mock="true" data-bind="jobForm.description"></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-dark mb-2">Required Skills</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-linkedin focus:border-transparent" placeholder="React, Node.js, TypeScript (separate with commas)" data-mock="true" data-bind="jobForm.skills">
+                                <p class="text-xs text-medium-gray mt-1">AI will help match candidates based on these skills</p>
+                            </div>
+                            
+                            <!-- Payment Section -->
+                            <div class="bg-orange-50 border border-orange-200 rounded-lg p-4">
+                                <div class="flex items-center space-x-2 mb-3">
+                                    <i class="fas fa-coins text-orange-600"></i>
+                                    <span class="font-medium text-orange-800">Platform Fee Required</span>
+                                </div>
+                                <p class="text-sm text-orange-700 mb-3">To post this job, you need to pay a platform fee to prevent spam and ensure quality listings.</p>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                    <div class="border border-gray-300 rounded-lg p-3 cursor-pointer hover:border-linkedin transition-colors" data-payment-option="eth">
+                                        <div class="flex items-center space-x-2">
+                                            <i class="fab fa-ethereum text-blue-600"></i>
+                                            <div>
+                                                <p class="text-sm font-medium">Ethereum</p>
+                                                <p class="text-xs text-medium-gray">0.001 ETH (~$2.50)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-300 rounded-lg p-3 cursor-pointer hover:border-linkedin transition-colors" data-payment-option="matic">
+                                        <div class="flex items-center space-x-2">
+                                            <i class="fas fa-coins text-purple-600"></i>
+                                            <div>
+                                                <p class="text-sm font-medium">Polygon</p>
+                                                <p class="text-xs text-medium-gray">0.001 MATIC (~$0.10)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-300 rounded-lg p-3 cursor-pointer hover:border-linkedin transition-colors" data-payment-option="sol">
+                                        <div class="flex items-center space-x-2">
+                                            <i class="fas fa-sun text-yellow-600"></i>
+                                            <div>
+                                                <p class="text-sm font-medium">Solana</p>
+                                                <p class="text-xs text-medium-gray">0.01 SOL (~$1.50)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+                        <button type="button" class="inline-flex w-full justify-center rounded-lg bg-linkedin px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 sm:ml-3 sm:w-auto" data-event="click:processPaymentAndPost">
+                            Pay Fee & Post Job
+                        </button>
+                        <button type="button" class="mt-3 inline-flex w-full justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto" data-event="click:closeModal">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: JobPostingModal -->
+
+    <!-- @STATE: modalOpen:boolean = false -->
+    <!-- @STATE: walletConnected:boolean = true -->
+    <!-- @STATE: userProfile:object = {} -->
+    <!-- @STATE: jobFeed:array = [] -->
+    <!-- @STATE: aiRecommendations:array = [] -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Modal functionality
+            const modal = document.getElementById('jobPostingModal');
+            
+            // TODO: Replace with actual wallet connection logic
+            function connectWallet() {
+                console.log('Connecting wallet...');
+                // Integration with MetaMask/Phantom wallets
+            }
+            
+            // TODO: Replace with actual payment processing
+            function processPayment(currency, amount) {
+                console.log(`Processing payment: ${amount} ${currency}`);
+                // Blockchain transaction handling
+            }
+            
+            // TODO: Replace with actual AI matching logic
+            function calculateJobMatch(userSkills, jobRequirements) {
+                console.log('Calculating AI job match...');
+                // NLP-based skill matching algorithm
+                return Math.floor(Math.random() * 100); // Mock match score
+            }
+            
+            // TODO: Replace with actual skill extraction
+            function extractSkillsFromProfile(profileText) {
+                console.log('Extracting skills with AI...');
+                // AI-powered skill extraction from profile/resume
+                return ['React', 'Node.js', 'Solidity']; // Mock skills
+            }
+            
+            // Event listeners for demo purposes
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('[data-event="click:postJob"]')) {
+                    modal.classList.remove('hidden');
+                }
+                if (e.target.closest('[data-event="click:closeModal"]')) {
+                    modal.classList.add('hidden');
+                }
+                if (e.target.closest('[data-event="click:processPaymentAndPost"]')) {
+                    // TODO: Implement actual payment and job posting logic
+                    console.log('Processing payment and posting job...');
+                    modal.classList.add('hidden');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
